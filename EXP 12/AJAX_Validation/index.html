@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AJAX User Validation</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 30px;
+        }
+
+        input {
+            padding: 8px;
+            width: 200px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>User Validation using AJAX</h2>
+
+    <input type="text" id="username" placeholder="Enter username">
+    <button onclick="validateUser()">Submit</button>
+
+    <div id="result"></div>
+
+    <script>
+        function validateUser() {
+
+            var username = document.getElementById("username").value;
+            var result = document.getElementById("result");
+
+            // Create AJAX request
+            var xhr = new XMLHttpRequest();
+
+            xhr.open("GET", "validate.php?user=" + username, true);
+
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    result.innerHTML = xhr.responseText;
+                }
+            };
+
+            xhr.send();
+        }
+    </script>
+
+</body>
+</html>

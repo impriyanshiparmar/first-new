@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AJAX Example</title>
+</head>
+<body>
+
+<h2>AJAX Demo</h2>
+
+<button onclick="loadData()">Load Data</button>
+
+<br><br>
+
+<div id="output" style="color:blue;"></div>
+
+<script>
+function loadData() {
+
+  // Step 1: Create object
+  var xhr = new XMLHttpRequest();
+
+  // Step 2: Open request
+  xhr.open("GET", "data.txt", true);
+
+  // Step 3: Handle response
+  xhr.onreadystatechange = function() {
+    if (xhr.readyState == 4 && xhr.status == 200) {
+      document.getElementById("output").innerHTML = xhr.responseText;
+    }
+  };
+
+  // Step 4: Send request
+  xhr.send();
+}
+</script>
+
+</body>
+</html>

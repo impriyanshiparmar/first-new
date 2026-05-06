@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>BMI Calculator</h2>
+
+<form method="POST">
+  Weight (kg): <input type="number" step="any" name="weight" required><br><br>
+  Height (m): <input type="number" step="any" name="height" required><br><br>
+  <button type="submit">Calculate</button>
+</form>
+
+<br>
+
+<!-- Result -->
+<p style="color:blue;">Your BMI: {{ bmi }}</p>
+
+</body>
+</html>

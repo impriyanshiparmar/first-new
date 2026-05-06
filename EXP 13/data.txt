@@ -1,0 +1,1 @@
+Hello Priyanshi! This data is loaded using AJAX without refreshing the page.
